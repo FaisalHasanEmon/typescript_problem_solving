@@ -26,6 +26,8 @@ This repository documents my TypeScript learning journey through hands-on coding
 - Generic Interfaces
 - `keyof`
 - Indexed Access Types (`T[K]`)
+- `as const`
+- Literal Types
 
 ---
 
@@ -33,7 +35,7 @@ This repository documents my TypeScript learning journey through hands-on coding
 
 | Completed | Total |
 |-----------|-------|
-| 12 | ∞ |
+| 14 | ∞ |
 
 ---
 
@@ -425,6 +427,159 @@ Create a generic function that safely retrieves a property from an object using 
 
 ---
 
+# Problem 13 — User Roles
+
+## Difficulty
+
+⭐⭐ Intermediate
+
+## Concepts
+
+- `as const`
+- Literal Types
+- `typeof`
+- `keyof`
+
+## Objective
+
+Create a constant object called `UserRole` using `as const`.
+
+## Requirements
+
+The object should contain the following roles:
+
+```ts
+ADMIN
+USER
+MODERATOR
+```
+
+with the values:
+
+```text
+"admin"
+"user"
+"moderator"
+```
+
+Create a type called `UserRoleType` from the object so that it becomes:
+
+```ts
+"admin" | "user" | "moderator"
+```
+
+Then create a function called:
+
+```ts
+getDashboardMessage(role: UserRoleType)
+```
+
+Return:
+
+| Role | Return |
+|------|--------|
+| admin | `"Welcome Admin"` |
+| moderator | `"Welcome Moderator"` |
+| user | `"Welcome User"` |
+
+## Example
+
+```ts
+getDashboardMessage(UserRole.ADMIN);
+// "Welcome Admin"
+
+getDashboardMessage(UserRole.MODERATOR);
+// "Welcome Moderator"
+
+getDashboardMessage(UserRole.USER);
+// "Welcome User"
+```
+
+## Constraints
+
+- Do **not** use `enum`.
+- Use `as const`.
+- Create the union type from the object.
+- Do not use `any`.
+
+---
+
+# Problem 14 — Order Status
+
+## Difficulty
+
+⭐⭐ Intermediate
+
+## Concepts
+
+- `as const`
+- Literal Union Types
+- Type Narrowing
+
+## Objective
+
+Create a constant object called `OrderStatus` using `as const`.
+
+## Requirements
+
+The object should contain the following statuses:
+
+```ts
+PENDING
+PROCESSING
+SHIPPED
+DELIVERED
+CANCELLED
+```
+
+with the values:
+
+```text
+"pending"
+"processing"
+"shipped"
+"delivered"
+"cancelled"
+```
+
+Create a type called `OrderStatusType` from the object.
+
+Then create a function:
+
+```ts
+getStatusColor(status: OrderStatusType)
+```
+
+Return:
+
+| Status | Color |
+|---------|--------|
+| pending | `"yellow"` |
+| processing | `"blue"` |
+| shipped | `"purple"` |
+| delivered | `"green"` |
+| cancelled | `"red"` |
+
+## Example
+
+```ts
+getStatusColor(OrderStatus.PENDING);
+// "yellow"
+
+getStatusColor(OrderStatus.DELIVERED);
+// "green"
+```
+
+## Constraints
+
+- Do **not** use `enum`.
+- Use `as const`.
+- Create `OrderStatusType` from the object.
+- Specify the function return type.
+- Do not use `any`.
+
+---
+
 ## Repository Structure
 
 ```
@@ -442,6 +597,8 @@ typescript-practice/
 ├── 10-print-length/
 ├── 11-api-response/
 ├── 12-get-property/
+├── 13-user-roles/
+├── 14-order-status/
 └── README.md
 ```
 
@@ -450,6 +607,7 @@ typescript-practice/
 ## Future Topics
 
 - Enums
+- `as const` Patterns (Advanced) instead of Enums
 - Classes
 - Access Modifiers
 - Abstract Classes
